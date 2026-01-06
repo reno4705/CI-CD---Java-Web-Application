@@ -76,10 +76,10 @@ jobs:
           key: ${{ env.EC2_SSH_KEY }}
           script: |
             echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+            docker pull ${{ steps.meta.outputs.tags }}
             docker stop app || true
             docker rm app || true
-            docker run -d --name app -p 80:8080 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+            docker run -d --name app -p 80:8080 ${{ steps.meta.outputs.tags }}
 
             echo "Waiting for application to start..."
             sleep 15
